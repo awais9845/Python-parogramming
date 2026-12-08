@@ -179,26 +179,85 @@
 
 # hard practice_01
 
-data = {
-    "products": ["chips", "biscuits", "dew", "sting", "cook"],
-    "prices" :[30, 40, 120, 70, 120]
+# data = {
+#     "products": ["chips", "biscuits", "dew", "sting", "cook"],
+#     "prices" :[30, 40, 120, 70, 120]
+# }
+
+# cart = {
+#     "items": [],
+#     "quantity":[],
+#     "prices": []
+# }
+
+# for items, prices in zip(data["products"], data["prices"]):
+#     print(f"{items} : {prices}")
+
+# for i in range(len(data["products"])):
+#     order = input("Enter a product name : ")
+#     if order == "done":
+#         break
+#     quantity = int(input("Enter quantity : "))
+#     for items , prices in zip(data["products"], data["prices"]):
+#         if items == order:
+#             cart["items"].append(order)
+#             cart["quantity"].append(quantity)
+#             cart["prices"].append(prices)
+#             print("Product added successfully.")
+#             break
+
+# subtotal = 0
+# for quantity , price in zip(cart["quantity"],cart["prices"]):
+#     subtotal += quantity * price
+
+# print(f"{cart['items'] } : {cart['quantity']} : {cart['prices']}")
+# print(subtotal)
+# print(cart["items"])
+
+
+# hard level exercise 08 
+
+courses = {
+    "subjects": ["english", "urdu", "isl", "physics", "pakStudy"],
+    "seats": [30, 50,60,20,10]
 }
 
-cart = {}
-
-for items, prices in zip(data["products"], data["prices"]):
-    print(f"{items} : {prices}")
-
-for i in range(len(data["products"])):
-    order = input("Enter a product name : ")
-    quantity = int(input("Enter quantity : "))
-    for items, prices in zip(data["products"],data["prices"]):
-        if items == order:
-            cart.update({"item": [order], "quantity": [quantity]})
-            cart["item"].append(order)
-            cart["quantity"].append(quantity)
-            total = prices * quantity
-            print(total)
-            print(cart)
+reg_students ={
+    "name": [],
+    "reg_no": [],
+    "course" : []
+}
 
 
+for subjects in courses["subjects"]:
+    print(subjects)
+
+std_Name = input("Enter your name: ")
+reg_no = int(input("Enter registration no: "))
+reg_students["name"].append(std_Name)
+reg_students["reg_no"].append(reg_no)
+
+for i in range(len(courses["subjects"])):
+    select_Course = input("Select your Course: ")
+    if select_Course == "done":
+        break
+    found = False
+    for course , seats in zip(courses["subjects"], courses["seats"]):
+            if select_Course == course:
+                found = True
+                if seats > 0:
+                    if select_Course not in reg_students["course"]:
+                        print("You have been added successfully to the course.")
+                        index = courses["subjects"].index(course)
+                        courses["seats"][index] -= 1
+                        reg_students["course"].append(select_Course)
+                    else:
+                        print("You have already added to this course: ")
+                else:
+                    print("No seat is avialable.")
+                break
+    if found == False:
+        print("Course not found: ")
+        break
+print(courses["subjects"])
+print(reg_students)
