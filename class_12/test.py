@@ -260,4 +260,4 @@ for i in range(len(courses["subjects"])):
         print("Course not found: ")
         break
 print(courses["subjects"])
-print(reg_students)
+print(f"\n student enroll in the following courses \n{reg_students}")
