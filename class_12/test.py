@@ -86,29 +86,119 @@
 # practice_01 begginer level 
 
 
-students = []
-students_marks =[]
+# students = []
+# students_marks =[]
 
 
-for i in range(1,4):
-    std_name = input(f"Enter student {i} name: ")
-    std_age = int(input(f"Enter student {i} age: "))
+# for i in range(1,4):
+#     std_name = input(f"Enter student {i} name: ")
+#     std_age = int(input(f"Enter student {i} age: "))
 
-    marks = []
+#     marks = []
 
-    for j in range(1,4):
-        std_marks = int(input(f"Enter subject{j} marks: "))
-        marks.append(std_marks)
+#     for j in range(1,4):
+#         std_marks = int(input(f"Enter subject{j} marks: "))
+#         marks.append(std_marks)
         
-    result = sum(marks)
-    record = {
-        "std_name": std_name,
-        "std_age" : std_age,
-        "std_marks": result,
-    }
-    students.append(record.copy())
-    students_marks.append(marks.copy())
+#     result = sum(marks)
+#     record = {
+#         "std_name": std_name,
+#         "std_age" : std_age,
+#         "std_marks": marks,
+#     }
+#     students.append(record.copy())
+#     students_marks.append(result)
 
 
-print(students)
-print(students_marks)
+# print(students[0]["std_marks"])
+# # print(students_marks)
+
+
+# prod = {
+#     "products" : ["chips", "dew", "sting", "biscuits","tablet" ],
+#     "prices": [5,120,70,30,150]
+# }
+
+# stocks ={
+#     "stocks" : [4,3,2,6,9]
+# }
+
+
+
+# for i, j in zip(prod["products"], stocks["stocks"]) :
+#     print(f"{i} : {j}")
+
+# shopkeeper = input("Enter the product name to buy: ")
+
+# for index, (i , j , price )in enumerate(zip(prod["products"], stocks["stocks"], prod["prices"])):
+#     if i == shopkeeper:
+#         print(f"stock available {j}")
+#         req_stock = int(input("Enter the stock you need :"))
+#         if req_stock <= j:
+#             total_bill = req_stock * price
+#             print("total bill : ", total_bill)
+#             remaining_stock = j - req_stock
+#             # print(f"remainig stock {remaining_stock}")
+#             stocks["stocks"][index] = remaining_stock
+#             # print(stocks["stocks"])
+
+#             print("\n updated inventery")
+#             for prod, stock in zip(prod["products"],stocks["stocks"]):
+#                  print(f"{prod} : {stock}")
+#         else:
+#             print("insuggicienct stock! ")
+#         break
+   
+# else:
+#         print("item not found")
+        
+
+
+# intermediate_practice 6
+# list_1 =[]
+# word_frequency ={}
+
+# para = input("Enter a paragraph: ")
+# updated_para = para.lower()
+# updated_para = updated_para.replace(".", "")
+# split = updated_para.split(" ")
+# list_1.extend(split)
+
+# # print(updated_para)
+# # print(split)
+# # print(list_1)
+
+# for word in set(list_1):
+#     print(word, list_1.count(word))
+#     word_frequency.update({f"{word}": list_1.count(word)})
+#     # print(word_frequency)
+
+# print(set(list_1))
+
+
+
+# hard practice_01
+
+data = {
+    "products": ["chips", "biscuits", "dew", "sting", "cook"],
+    "prices" :[30, 40, 120, 70, 120]
+}
+
+cart = {}
+
+for items, prices in zip(data["products"], data["prices"]):
+    print(f"{items} : {prices}")
+
+for i in range(len(data["products"])):
+    order = input("Enter a product name : ")
+    quantity = int(input("Enter quantity : "))
+    for items, prices in zip(data["products"],data["prices"]):
+        if items == order:
+            cart.update({"item": [order], "quantity": [quantity]})
+            cart["item"].append(order)
+            cart["quantity"].append(quantity)
+            total = prices * quantity
+            print(total)
+            print(cart)
+
+
