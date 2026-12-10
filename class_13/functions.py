@@ -157,3 +157,40 @@
 
 # greet()  # awais
 # greet("Waqas") #Waqas
+
+
+# keyword arguments 
+#  in this when we pass arguments we use the variables name and pass the values 
+
+# def add(a,b):
+    # print(a+b)
+
+# add(a=3,b=5) # here a = 3 and b = 5 are keyword arguments we use variables names and pass the values to it 
+
+
+# def std(name, roll_no):
+    # print(name, roll_no)
+
+# std(name="awais khan", roll_no=23) # here name = "awais khan" and roll_no = 23 are keyword arguments
+
+
+# def order(product, price, quantity):
+#     total = price * quantity
+#     print("product: ", product)
+#     print("Total: ", total)
+
+# order(quantity=3, product="laptop", price=130)
+
+
+# positional arguments 
+# python function are used to pass the arguments to the parameter accordition to it's position or order 
+
+# def student(name, age, department):
+#     print("name: ", name)
+#     print("age: ", age)
+#     print("department: ", department)
+
+# student("awais khan", 21, "AI")
+# "awais khan" assign to name mean first value to first parameter
+# 21 assign to age mean second value to second parameter
+# "AI" assign to department mean third value to third parameter
