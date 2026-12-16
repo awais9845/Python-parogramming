@@ -1,4 +1,7 @@
+from functools import reduce
+
 # map 
+
 
 # applies the function to every element of list or tuple and return the updated value or object
 
@@ -86,3 +89,33 @@
 
 # result = list(filter(lambda x: x % 2 == 0, numbers))
 # print(result)
+
+
+# reduce
+# used to iterate on each element and combine all values and return only sigle value 
+
+# syntax 
+
+# reduce(function, iterible, initializer)
+
+# numbers = [29,3,54,34,64]
+
+# result = reduce(lambda a , b : a + b, numbers)
+# print(result)
+
+
+
+# names = ["awais", "waqas", "waqar"]
+
+# result = reduce(lambda x, y : x + " " + y, names)
+# print(result)
+# result = reduce(lambda x, y : x + y, names)
+# print(result)
+
+# name1 = "awais khan"
+# name2  = "waqas khan"
+
+# result = reduce(lambda x , y : x +" "+ y , [name1, name2])
+# print(result)
+
+
